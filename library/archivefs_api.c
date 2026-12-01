@@ -101,7 +101,7 @@ int archivefs_initialize(void **_archive,const char *filename)
 	combinedState=archivefs_malloc(sizeof(struct archivefs_combined_state)+(1U<<blockShift)-1U);
 	if (!combinedState)
 	{
-		archivefs_integration_fileClose(combinedState->archive.file);
+		archivefs_integration_fileClose(file);
 		archivefs_integration_uninitialize();
 		*_archive=0;
 		return WVFS_ERROR_MEMORY_ALLOCATION_FAILED;

@@ -40,7 +40,7 @@ IS020		EQU 0
 	ENDC
 
 		dc.b	"$VER: "
-_name		dc.b	'ArchiveFS 1.5 '
+_name		dc.b	'ArchiveFS 1.6 '
 	INCBIN	.date
 	IFNE IS020
 		dc.b	" 68020"
