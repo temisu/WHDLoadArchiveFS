@@ -46,6 +46,18 @@ typedef signed char int8_t;
 #define ARCHIVEFS_ALLOW_NON_AMIGA_ARCHIVES 1
 */
 
+/*
+   Minimum size of the internal read buffer as 1<<ARCHIVEFS_MIN_BLOCKSHIFT bytes.
+   Without it the buffer has the block size of the filesystem (512..8192 bytes),
+   so streaming compressed data issues one Read() per filesystem block.
+   Larger values reduce the number of Read() calls, but random small reads
+   (e.g. header scanning) then read a full buffer each. Can also be set via
+   make BLOCKSHIFT=15
+*/
+/*
+#define ARCHIVEFS_MIN_BLOCKSHIFT 15
+*/
+
 /* callback functions for the API */
 
 /*

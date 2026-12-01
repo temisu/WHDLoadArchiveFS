@@ -97,6 +97,9 @@ int archivefs_initialize(void **_archive,const char *filename)
 		*_archive=0;
 		return ret;
 	}
+#ifdef ARCHIVEFS_MIN_BLOCKSHIFT
+	if (blockShift<ARCHIVEFS_MIN_BLOCKSHIFT) blockShift=ARCHIVEFS_MIN_BLOCKSHIFT;
+#endif
 
 	combinedState=archivefs_malloc(sizeof(struct archivefs_combined_state)+(1U<<blockShift)-1U);
 	if (!combinedState)

@@ -1,6 +1,7 @@
 # Copyright (C) Teemu Suutari
 # TARGET=Amiga|AmigaG|AmigaS|clang selects compiler
 # PROF=1 compiles with profiling support (clang/gcc)
+# BLOCKSHIFT=n sets the minimum read buffer size to 1<<n bytes (ARCHIVEFS_MIN_BLOCKSHIFT)
 #	m68k-amigaos-gprof test
 #	m68k-amigaos-gprof test | gprof2dot  | dot -Tpdf -o output.pdf
 
@@ -85,6 +86,10 @@ $(error supported TARGETs are AmigaG, AmigaS, AmigaV)
 endif
 endif
 
+ifneq ($(BLOCKSHIFT),)
+CFLAGS	+= $(CFLAGD)ARCHIVEFS_MIN_BLOCKSHIFT=$(BLOCKSHIFT)
+endif
+
 PROG	= test
 TESTNUMS = 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
 # OBJDIR is overridden by recursive sub-make invocations per CPU
@@ -163,7 +168,7 @@ endif
 	@rm -f .ccver.tmp
 
 .target: FORCE
-	@echo 'TARGET=$(TARGET)' > .target.tmp
+	@echo 'TARGET=$(TARGET) BLOCKSHIFT=$(BLOCKSHIFT)' > .target.tmp
 	@cmp -s .target.tmp $@ || mv .target.tmp $@
 	@rm -f .target.tmp
 
